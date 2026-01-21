@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gin Project Manager</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <ion-icon name="cube-outline"></ion-icon>
+                <h1>Project<span>Manager</span></h1>
+            </div>
+            <p class="subtitle">Powered by Gin & Go</p>
+        </header>
+
+        <main>
+            <!-- Create Project Section -->
+            <section class="card create-card">
+                <div class="card-header">
+                    <h2>Create New Project</h2>
+                    <ion-icon name="add-circle-outline"></ion-icon>
+                </div>
+                <div class="card-body">
+                    <form id="createForm">
+                        <div class="input-group">
+                            <label for="newTitle">Project Title</label>
+                            <input type="text" id="newTitle" placeholder="Enter awesome project name..." required
+                                autocomplete="off">
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="createBtn">
+                            <span class="btn-text">Create Project</span>
+                            <ion-icon name="arrow-forward-outline"></ion-icon>
+                        </button>
+                    </form>
+                    <div id="createMessage" class="message"></div>
+                </div>
+            </section>
+
+            <!-- Manage Project Section -->
+            <section class="card manage-card">
+                <div class="card-header">
+                    <h2>Manage Project</h2>
+                    <ion-icon name="settings-outline"></ion-icon>
+                </div>
+                <div class="card-body">
+                    <input type="text" id="searchTitle" placeholder="Search by Project Title..." required>
+                    <button id="searchBtn" class="btn btn-secondary">
+                        <ion-icon name="search-outline"></ion-icon>
+                    </button>
+                </div>
+
+                <!-- Search Results -->
+                <div id="searchResults" class="search-results"></div>
+
+                <!-- Details View (Hidden by default) -->
+                <div id="projectDetails" class="project-details hidden">
+                    <div class="detail-row">
+                        <span class="label">ID:</span>
+                        <span class="value" id="displayId">--</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="updateTitle">Project Title</label>
+                        <input type="text" id="updateTitle">
+                    </div>
+
+                    <div class="actions">
+                        <button id="updateBtn" class="btn btn-success">
+                            <ion-icon name="save-outline"></ion-icon> Update
+                        </button>
+                        <button id="deleteBtn" class="btn btn-danger">
+                            <ion-icon name="trash-outline"></ion-icon> Delete
+                        </button>
+                    </div>
+                </div>
+                <div id="manageMessage" class="message"></div>
+    </div>
+    </section>
+    </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
